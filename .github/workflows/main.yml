@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'luci-app-timecontrol/**'
+  workflow_dispatch:
 
 env:
   TZ: Asia/Shanghai
@@ -98,4 +99,3 @@ jobs:
           
             tag_name: ${{ steps.date.outputs.date }}
             files: bin/packages/${{ matrix.arch }}/packages_ci/*.*
- 
