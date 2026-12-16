@@ -2,6 +2,7 @@
 'require view';
 'require ui';
 'require rpc';
+'require network';
 'require poll';
 'require uci';
 'require form';
@@ -530,7 +531,7 @@ return view.extend({
 
 	load: function () {
 		return Promise.all([
-			this.callHostHints(),
+			network.getHostHints(),
 			uci.load('timecontrol')
 		]);
 	},
